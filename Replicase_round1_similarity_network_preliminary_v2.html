@@ -114,7 +114,7 @@ const RO=['#feedde','#fdbe85','#fd8d3c','#e6550d','#a63603'];
 const CLCOL=['#4e79a7','#f28e2b','#59a14f','#b07aa1','#e15759','#76b7b2','#edc948','#9c755f',
              '#bab0ac','#ff9da7','#86bcb6','#d37295'];
 const ramp=(r,t)=>r[Math.max(0,Math.min(r.length-1,Math.round(Math.max(0,Math.min(1,t))*(r.length-1))))];
-const CONFP=[['good','#0aac23'],['approximate','#fbb315'],['low confidence','#f18a59'],['zero (confirmed)','#6a4ce2'],['not scorable','#c8c8c8']];const CONFC=s=>{for(const [k,c] of CONFP)if(s&&s.startsWith(k))return c;return '#c8c8c8';};
+const CONFP=[['good','#1a9850'],['approximate','#a6d96a'],['low confidence','#fdae61'],['not scorable','#d73027'],['zero (confirmed)','#4d4d4d']];const CONFC=s=>{for(const [k,c] of CONFP)if(s&&s.startsWith(k))return c;return '#c8c8c8';};
 function colourOf(d,i){
   const m=document.getElementById('colour').value;
   if(m==='cl'){ const c=COF[i]; return c<0?'#dcdcdc':CLCOL[c%CLCOL.length]; }
@@ -250,7 +250,7 @@ function key(){
   if(m==='act') k.innerHTML=`<span><i style="background:${ACTC}"></i>active</span><span><i style="background:${INACTC}"></i>inactive${m==='act'&&z5()?' (incl. the '+DATA.nOnly5+' designs ≥ '+DATA.cutoff+' % at 5 h only, drawn at activity 0)':''}</span><span><i style="background:#dcdcdc"></i>not scored</span>`
      +`${z5()?'':`<span><i style="background:${ONLY5C}"></i>≥ ${DATA.cutoff} % at 5 h only (not active)</span>`}<span>active: ≥ ${DATA.cutoff} % of reads reach +10 at 5 h, and at 1 h or 48 h (= 20 on the 100-point scale)</span>`;
   else if(m==='comp') k.innerHTML=`<span>Eterna score = √(activity × copyability): 0<span class="ramp" style="background:${rampCss(RO)}"></span>100</span>`;
-  else if(m==='conf') k.innerHTML=`<span><i style="background:#0aac23"></i>good</span><span><i style="background:#fbb315"></i>approximate</span><span><i style="background:#f18a59"></i>low confidence</span><span><i style="background:#6a4ce2"></i>zero (confirmed)</span><span><i style="background:#c8c8c8"></i>not scorable</span>`;
+  else if(m==='conf') k.innerHTML=`<span><i style="background:#d73027"></i>not scorable</span><span><i style="background:#fdae61"></i>low confidence</span><span><i style="background:#a6d96a"></i>approximate</span><span><i style="background:#1a9850"></i>good</span><span><i style="background:#4d4d4d"></i>zero (confirmed)</span>`;
   else if(m==='copy') k.innerHTML=`<span>copyability (geometric mean of the fragments): 0<span class="ramp" style="background:${rampCss(RG)}"></span>100</span>`;
   else if(m==='actf') k.innerHTML=`<span>uncapped activity score (weighted IQM of the barcodes, 5 h): 0<span class="ramp" style="background:${rampCss(RB)}"></span>≥ ${(2*DATA.cutoff).toFixed(0)} %</span><span>(cutoff ${DATA.cutoff} % is mid-scale)</span>`;
   else if(m==='nov') k.innerHTML=`<span>novel mutations vs working molecules: 0<span class="ramp" style="background:${rampCss(RG)}"></span>≥ 12</span>`;

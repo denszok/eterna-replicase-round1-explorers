@@ -69,7 +69,7 @@ const sx=v=>(M.l+(v-XR[0])/(XR[1]-XR[0])*(W-M.l-M.r))*view.k+view.tx, sy=v=>(H-M
 const JIT2=N.map(()=>Math.random()-0.5);
 function px(i){const j=document.getElementById('jit').checked&&mx_().int?JIT[i]*0.6:0;return sx(xv(N[i])+j);}
 function py(i){const j=document.getElementById('jit').checked&&my_().int?JIT2[i]*0.6:0;return sy(yv(N[i])+j);}
-const CONFP=[['good','#0aac23'],['approximate','#fbb315'],['low confidence','#f18a59'],['zero (confirmed)','#6a4ce2'],['not scorable','#c8c8c8']];const CONFC=s=>{for(const [k,c] of CONFP)if(s&&s.startsWith(k))return c;return '#c8c8c8';};
+const CONFP=[['good','#1a9850'],['approximate','#a6d96a'],['low confidence','#fdae61'],['not scorable','#d73027'],['zero (confirmed)','#4d4d4d']];const CONFC=s=>{for(const [k,c] of CONFP)if(s&&s.startsWith(k))return c;return '#c8c8c8';};
 function colour(d){const m=document.getElementById('col').value;if(m==='conf')return CONFC(d[23]);
  if(d[SC]==null)return C.ns;
  if(m==='act')return d[ACT]===2?C.act:(d[ACT]===1&&!z5()?C.only5:C.inact);
@@ -128,7 +128,7 @@ cv.addEventListener('wheel',ev=>{ev.preventDefault();const r=cv.getBoundingClien
 cv.addEventListener('dblclick',()=>{view={k:1,tx:0,ty:0};draw();});
 function key(){const m=document.getElementById('col').value,k=document.getElementById('key');
  if(m==='act')k.innerHTML=`<span><i style="background:${C.act}"></i>active: ≥ 10 % at 5 h, and at 1 h or 48 h</span>${z5()?'':`<span><i style="background:${C.only5}"></i>≥ 10 % at 5 h only (not active)</span>`}<span><i style="background:${C.inact}"></i>inactive${z5()?' (incl. the '+DATA.nOnly5+' designs ≥ 10 % at 5 h only, drawn at activity 0)':''}</span>`;
- else if(m==='conf')k.innerHTML=`<span><i style="background:#0aac23"></i>good</span><span><i style="background:#fbb315"></i>approximate</span><span><i style="background:#f18a59"></i>low confidence</span><span><i style="background:#6a4ce2"></i>zero (confirmed)</span><span><i style="background:#c8c8c8"></i>not scorable</span>`;else if(m==='dead')k.innerHTML=`<span><i style="background:${C.dead}"></i>C37 mutated (dead)</span><span><i style="background:${C.wt}"></i>71-89 wild-type copy</span><span><i style="background:${C.inact}"></i>other</span>`;
+ else if(m==='conf')k.innerHTML=`<span><i style="background:#d73027"></i>not scorable</span><span><i style="background:#fdae61"></i>low confidence</span><span><i style="background:#a6d96a"></i>approximate</span><span><i style="background:#1a9850"></i>good</span><span><i style="background:#4d4d4d"></i>zero (confirmed)</span>`;else if(m==='dead')k.innerHTML=`<span><i style="background:${C.dead}"></i>C37 mutated (dead)</span><span><i style="background:${C.wt}"></i>71-89 wild-type copy</span><span><i style="background:${C.inact}"></i>other</span>`;
  else k.innerHTML=Object.entries(SRCC).map(([a,c])=>`<span><i style="background:${c}"></i>${a}</span>`).join('');
  k.innerHTML+='<span>Scroll to zoom · drag to pan · double-click to reset · 71-89 copies are ringed</span>';}
 for(const id of ['xax','yax'])document.getElementById(id).addEventListener('change',()=>{XR=range(mx_());YR=range(my_());view={k:1,tx:0,ty:0};draw();});
